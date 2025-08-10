@@ -1,0 +1,387 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-tables
+      author: akshay
+      changes:
+        - createTable:
+            tableName: image_card
+            columns:
+              - column: {name: id, type: BIGSERIAL, constraints: {primaryKey: true, primaryKeyName: pk_image_card}}
+              - column: {name: filename, type: VARCHAR(255), constraints: {nullable: false, unique: true}}
+              - column: {name: timer_seconds, type: INT, constraints: {nullable: false}}
+              - column: {name: answer, type: VARCHAR(255), constraints: {nullable: false}}
+              - column: {name: path, type: VARCHAR(255), constraints: {nullable: false}}
+        - createTable:
+            tableName: player
+            columns:
+              - column: {name: id, type: BIGSERIAL, constraints: {primaryKey: true, primaryKeyName: pk_player}}
+              - column: {name: name, type: VARCHAR(120), constraints: {nullable: false}}
+              - column: {name: gpn, type: VARCHAR(80), constraints: {nullable: false}}
+              - column: {name: team_name, type: VARCHAR(120), constraints: {nullable: false}}
+        - createTable:
+            tableName: game_session
+            columns:
+              - column: {name: id, type: BIGSERIAL, constraints: {primaryKey: true, primaryKeyName: pk_session}}
+              - column: {name: team_name, type: VARCHAR(120)}
+              - column: {name: player1_name, type: VARCHAR(120)}
+              - column: {name: player1_gpn, type: VARCHAR(80)}
+              - column: {name: player2_name, type: VARCHAR(120)}
+              - column: {name: player2_gpn, type: VARCHAR(80)}
+              - column: {name: score, type: INT}
+              - column: {name: started_at, type: TIMESTAMP}
+              - column: {name: ended_at, type: TIMESTAMP}
+  - changeSet:
+      id: 002-seed-images
+      author: akshay
+      changes:
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "01_Docker_Deamon.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "docker deamon" }
+              - column: { name: path, value: "/images/01_Docker_Deamon.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "02_stack_overflow.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "stack overflow" }
+              - column: { name: path, value: "/images/02_stack_overflow.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "03_git_push.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "git push" }
+              - column: { name: path, value: "/images/03_git_push.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "04_git_commit.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "git commit" }
+              - column: { name: path, value: "/images/04_git_commit.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "05_git_merge.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "git merge" }
+              - column: { name: path, value: "/images/05_git_merge.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "06_load_balancer.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "load balancer" }
+              - column: { name: path, value: "/images/06_load_balancer.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "07_docker_file.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "docker file" }
+              - column: { name: path, value: "/images/07_docker_file.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "08_broken_pipeline.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "broken pipeline" }
+              - column: { name: path, value: "/images/08_broken_pipeline.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "09_git_hub.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "github" }
+              - column: { name: path, value: "/images/09_git_hub.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "10_git_lab.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "gitlab" }
+              - column: { name: path, value: "/images/10_git_lab.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "11_lambda.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "lambda" }
+              - column: { name: path, value: "/images/11_lambda.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "12_pod.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "pods" }
+              - column: { name: path, value: "/images/12_pod.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "13_helm_chart.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "helm chart" }
+              - column: { name: path, value: "/images/13_helm_chart.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "14_azure_blob_storage.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "azure blob storage" }
+              - column: { name: path, value: "/images/14_azure_blob_storage.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "15_azure_key_vault.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "azure key vault" }
+              - column: { name: path, value: "/images/15_azure_key_vault.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "16_remote_desk_top.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "remote desktop" }
+              - column: { name: path, value: "/images/16_remote_desk_top.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "17_citrix_workspace.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "citrix workspace" }
+              - column: { name: path, value: "/images/17_citrix_workspace.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "18_mobilepass.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "mobilepass" }
+              - column: { name: path, value: "/images/18_mobilepass.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "19_my_hub.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "my hub" }
+              - column: { name: path, value: "/images/19_my_hub.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "20_json.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "json" }
+              - column: { name: path, value: "/images/20_json.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "21_notepad++.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "notepad++" }
+              - column: { name: path, value: "/images/21_notepad++.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "22_yaml.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "yaml" }
+              - column: { name: path, value: "/images/22_yaml.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "23_linkedin.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "linkedin" }
+              - column: { name: path, value: "/images/23_linkedin.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "24_rest_api.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "rest api" }
+              - column: { name: path, value: "/images/24_rest_api.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "25_cucumber.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "cucumber" }
+              - column: { name: path, value: "/images/25_cucumber.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "26_java_virtual_machine.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "java virtual machine" }
+              - column: { name: path, value: "/images/26_java_virtual_machine.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "27_kubernates.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "kubernates" }
+              - column: { name: path, value: "/images/27_kubernates.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "28_ubs_deploy.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "ubs deploy" }
+              - column: { name: path, value: "/images/28_ubs_deploy.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "29_docker_compose.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "docker compose" }
+              - column: { name: path, value: "/images/29_docker_compose.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "30_api_gateway.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "api gateway" }
+              - column: { name: path, value: "/images/30_api_gateway.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "31_frontend.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "frontend" }
+              - column: { name: path, value: "/images/31_frontend.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "32_backend.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "backend" }
+              - column: { name: path, value: "/images/32_backend.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "33_cloud_storage.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "cloud storage" }
+              - column: { name: path, value: "/images/33_cloud_storage.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "34_chat_gpt.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "chat gpt" }
+              - column: { name: path, value: "/images/34_chat_gpt.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "35_deepseek.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "deepseek" }
+              - column: { name: path, value: "/images/35_deepseek.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "36_copilot.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "copilot" }
+              - column: { name: path, value: "/images/36_copilot.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "37_merge_conflict.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "merge conflict" }
+              - column: { name: path, value: "/images/37_merge_conflict.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "38_prompt_engineering.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "prompt engineering" }
+              - column: { name: path, value: "/images/38_prompt_engineering.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "39_token.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "token" }
+              - column: { name: path, value: "/images/39_token.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "40_stack.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "stack" }
+              - column: { name: path, value: "/images/40_stack.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "41_work_from_home.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "work from home" }
+              - column: { name: path, value: "/images/41_work_from_home.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "42_deep_learning.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "deep learning" }
+              - column: { name: path, value: "/images/42_deep_learning.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "43_crew.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "crew" }
+              - column: { name: path, value: "/images/43_crew.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "44_developer_cloud_desktop.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "developer cloud desktop" }
+              - column: { name: path, value: "/images/44_developer_cloud_desktop.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "45_multithreading.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "multithreading" }
+              - column: { name: path, value: "/images/45_multithreading.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "46_webhook.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "webhook" }
+              - column: { name: path, value: "/images/46_webhook.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "47_python_script.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "python script" }
+              - column: { name: path, value: "/images/47_python_script.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "48_git_clone.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "git clone" }
+              - column: { name: path, value: "/images/48_git_clone.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "49_swagger.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "swagger" }
+              - column: { name: path, value: "/images/49_swagger.png" }
+        - insert:
+            tableName: image_card
+            columns:
+              - column: { name: filename, value: "50_neural_network.png" }
+              - column: { name: timer_seconds, valueNumeric: 20 }
+              - column: { name: answer, value: "neural network" }
+              - column: { name: path, value: "/images/50_neural_network.png" }
+

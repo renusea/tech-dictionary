@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Pictionary</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css"/>
+</head>
+<body class="bg">
+<header class="header">
+  <div class="header-left">
+    <img th:src="@{/img/company-logo.png}" src="/img/company-logo.png" alt="Company Logo" class="logo">
+  </div>
+  <div class="header-center">
+    <h1 class="title">Tech Pictionary</h1>
+  </div>
+  <div class="header-right">
+    <span class="project-name">Developer Community - Tech Unleashed 2025</span>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- Section 1: Login/Play -->
+  <section class="play">
+    <h2>Login / Play</h2>
+    <p style="min-height:1.5em;color:#fffa;">[[${message}]]</p>
+    <form th:action="@{/play}" method="post" class="form">
+      <label>Team Name<input type="text" name="teamName" required></label>
+      <div class="row">
+        <label>Player 1 Name<input type="text" name="player1Name" required></label>
+        <label>GPN<input type="text" name="player1Gpn" required></label>
+      </div>
+      <div class="row">
+        <label>Player 2 Name (optional)<input type="text" name="player2Name"></label>
+        <label>GPN<input type="text" name="player2Gpn"></label>
+      </div>
+      <button type="submit" class="btn">Play ▶</button>
+    </form>
+    <div class="hint">• You can play with minimum one player</div>
+  </section>
+
+  <!-- Section 2: Leaderboard -->
+  <section class="leaderboard">
+    <br>
+    <h2 align="center">Leaderboard (Top 10)</h2>
+    <table class="table">
+      <thead>
+      <tr>
+        <th class="center">#</th>
+        <th class="left">Team</th>
+        <th class="left">Players</th>
+        <th class="center">Score</th>
+        <th class="center">Time</th>
+      </tr>
+      <tbody>
+      <tr th:each="g, iStat : ${leaderboard}">
+        <td class="center" th:text="${iStat.index + 1}">1</td>
+        <td class="left" th:text="${g.teamName}">Alpha</td>
+        <td class="left">
+          <span th:text="${g.player1Name} + ' (' + ${g.player1Gpn} + ')'"></span>
+          <br th:if="${g.player2Name != null}"/>
+          <span th:if="${g.player2Name != null}" th:text="${g.player2Name} + ' (' + ${g.player2Gpn} + ')'"></span>
+        </td>
+        <td class="center" th:text="${g.score}">10</td>
+        <td class="center" th:text="${g.durationLabel}">0 Min, 25 Sec</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="last-score" th:if="${lastScore != null}">
+      Your last score: <b>[[${lastScore}]]</b>
+    </div>
+
+    <div id="endGameModal" class="modal" th:if="${lastScore != null}">
+      <div class="modal-content">
+        <h2>Thank you for playing the game</h2>
+        <p>Your score is <strong th:text="${lastScore}"></strong></p>
+        <button id="closeModal">Close</button>
+      </div>
+    </div>
+
+    <div id="errorModal" class="modal" th:if="${error != null}">
+      <div class="modal-content">
+        <h2>Validation Error</h2>
+        <p th:text="${error}">Something went wrong</p>
+        <button id="closeError">Close</button>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var closeBtn = document.getElementById("closeModal");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function() {
+        window.location.href = "/";
+      });
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+  var btn = document.getElementById("closeError");
+  if (btn) btn.addEventListener("click", () => window.location.href = "/");
+});
+</script>
+
+</body>
+</html>

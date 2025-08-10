@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play - Tech Pictionary</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css"/>
+  <script>
+    let remaining = [[${card.timerSeconds}]] + 20;
+    function tick() {
+      const el = document.getElementById('timer');
+      if (remaining <= 0) {
+        document.getElementById('timeoutForm').submit();
+        return;
+      }
+      el.textContent = remaining + 's';
+      remaining -= 1;
+      setTimeout(tick, 1000);
+    }
+    window.addEventListener('load', tick);
+  </script>
+</head>
+<body class="bg">
+<header class="header small">
+  <div class="header-left"></div>
+  <div class="header-center">
+    <h1 class="title">Guess the Tech</h1>
+  </div>
+  <div class="header-right">
+    <div id="timer" class="timer">
+      <span class="timer-icon">⏳TIMER :: </span>
+      <span id="timer-value">--:--</span>
+    </div>
+  </div>
+
+</header>
+
+<main class="play-area">
+  <div class="image-wrap">
+    <img th:src="@{${card.path}}" alt="Guess Image" class="game-img">
+
+
+    <div class="guess-panel">
+      <div class="hint">Hint : Answer has <b>[[${words}]]</b> word(s)</div>
+      <form th:action="@{/game/submit}" method="post" class="form-inline">
+        <input type="hidden" name="imageId" th:value="${card.id}"/>
+        <input type="hidden" name="sessionId" th:value="${answerForm.sessionId}"/>
+        <input type="hidden" name="remainingSeconds" id="remainingSeconds" value="0"/>
+        <input type="text" name="answer" placeholder="Type your answer..." required class="input-lg"
+               oninput="document.getElementById('remainingSeconds').value = remaining;">
+        <button type="submit" class="btn-lg">Submit ✅</button>
+      </form>
+      <form id="timeoutForm" th:action="@{/game/timeout}" method="post">
+        <input type="hidden" name="imageId" th:value="${card.id}"/>
+        <input type="hidden" name="sessionId" th:value="${answerForm.sessionId}"/>
+        <input type="hidden" name="remainingSeconds" value="0"/>
+        <input type="hidden" name="answer" value=""/>
+      </form>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

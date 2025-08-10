@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: tech-pictionary
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:tech_pictionary} #jdbc:postgresql://localhost:5432/tech_pictionary
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: ${SERVER_PORT:8089}
+app:
+  branding:
+    companyName: "Your Company"
+    gameName: "Tech Pictionary"
+    projectName: "Pictionary MVP"
